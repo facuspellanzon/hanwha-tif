@@ -1,0 +1,828 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Hanwha Vision | IA para prevención de pérdidas en Retail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        :root {
+            --naranja: #f26a21;
+            --naranja-oscuro: #d75a18;
+            --negro: #000000;
+            --gris-oscuro: #111111;
+            --gris-medio: #222222;
+            --gris-claro: #f5f5f5;
+            --texto-claro: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--negro);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--negro);
+            border-bottom: none;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Estilo opcional si se decide usar una imagen de logo real */
+        .logo-img {
+            height: 32px;
+            width: auto;
+        }
+
+        .logo-placeholder {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--naranja);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--naranja);
+            background-color: var(--gris-oscuro);
+        }
+
+        .logo-text-main {
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            color: #bbbbbb;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* MENÚ HAMBURGUESA */
+        .menu-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gris-oscuro);
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 18px;
+            height: 2px;
+            background-color: var(--texto-claro);
+            position: relative;
+            display: block;
+        }
+
+        .menu-toggle span::before,
+        .menu-toggle span::after {
+            content: "";
+            width: 18px;
+            height: 2px;
+            background-color: var(--texto-claro);
+            position: absolute;
+            left: 0;
+        }
+
+        .menu-toggle span::before {
+            top: -6px;
+        }
+
+        .menu-toggle span::after {
+            top: 6px;
+        }
+
+        nav {
+            position: fixed;
+            inset: 56px 0 auto 0;
+            background: rgba(0, 0, 0, 0.96);
+            border-bottom: none;
+            transform: translateY(-110%);
+            transition: transform 0.25s ease-out;
+        }
+
+        /* Ocultar los enlaces cuando el menú NO está abierto (mobile) */
+        nav:not(.nav-open) .nav-links {
+        display: none;
+        }
+
+        nav.nav-open {
+            transform: translateY(0);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 16px 16px;
+        }
+
+        .nav-links a {
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-size: 14px;
+            color: #dddddd;
+            background: #111;
+        }
+
+        .nav-links a.active {
+            background: var(--naranja);
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* SECCIONES GENERALES */
+        main {
+            padding-bottom: 40px;
+        }
+
+        section {
+            padding: 40px 0;
+        }
+
+        .section-dark {
+            background: radial-gradient(circle at top left, #191919, #050505);
+        }
+
+        .section-light {
+            background-color: #111111;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 0.04em;
+        }
+
+        .section-title span {
+            color: var(--naranja);
+        }
+
+        p {
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        .highlight {
+            color: var(--naranja);
+        }
+
+        /* HERO FULLSCREEN CON IMAGEN DE FONDO */
+        #inicio {
+            position: relative;
+            padding: 0;
+            min-height: calc(100vh - 56px);
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        #inicio::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            /* ACA VA LA IMAGEN 2: fondo principal de la landing */
+            background: url("./landing.png") center center / cover no-repeat;
+            opacity: 0.7;
+        }
+
+        .hero-overlay {
+            position: relative;
+            inset: 0;
+            min-height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.9),
+                rgba(0, 0, 0, 0.4)
+            );
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .hero-content {
+            padding: 48px 16px 40px;
+        }
+
+        .hero-title {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text {
+            font-size: 15px;
+            color: #d5d5d5;
+            max-width: 540px;
+        }
+
+        .hero-subbadge {
+            margin-top: 14px;
+            display: inline-flex;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--naranja);
+            font-size: 11px;
+            color: var(--naranja);
+            background: rgba(242,106,33,0.08);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 220px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: var(--naranja);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            border-color: #444;
+            color: #f0f0f0;
+        }
+
+        /* CASOS DE USO */
+        .cases-intro {
+            max-width: 640px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .case-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #181818;
+            min-height: 220px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .case-image-placeholder {
+            position: absolute;
+            inset: 0;
+            /* ACA VA LA IMAGEN 3 / 4 / 5: foto de cada caso de uso */
+            background: linear-gradient(135deg, #333, #111);
+            opacity: 0.35;
+        }
+
+        .case-content {
+            position: relative;
+            padding: 14px;
+            width: 100%;
+        }
+
+        .case-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #dddddd;
+            margin-bottom: 4px;
+        }
+
+        .case-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .case-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        /* COMPRAR */
+        .buy-layout {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .buy-description {
+            margin-bottom: 16px;
+        }
+
+        .pricing-box {
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            padding: 16px;
+            background: #111111;
+        }
+
+        .pricing-main {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .pricing-main span {
+            font-size: 13px;
+            font-weight: 400;
+            color: #bbbbbb;
+        }
+
+        .pricing-detail {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #dddddd;
+        }
+
+        .buy-list {
+            margin-top: 12px;
+            padding-left: 18px;
+            font-size: 13px;
+            color: #e0e0e0;
+        }
+
+        .buy-list li {
+            margin-bottom: 4px;
+        }
+
+        /* CONTACTO */
+        .contact-layout {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            margin-bottom: 16px;
+        }
+
+        form {
+            margin-top: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #dddddd;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background-color: #050505;
+            color: #f0f0f0;
+            padding: 8px 10px;
+            font-size: 13px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--naranja);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .helper-text {
+            font-size: 11px;
+            color: #9f9f9f;
+            margin-top: 4px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #1f1f1f;
+            background-color: #050505;
+            padding: 12px 0 14px;
+            font-size: 11px;
+            color: #aaaaaa;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .footer-inner span {
+            color: var(--naranja);
+        }
+
+        /* DESKTOP */
+        @media (min-width: 768px) {
+            .header-inner {
+                padding: 12px 0;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            nav {
+                position: static;
+                transform: none;
+                border-bottom: none;
+                background: transparent;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                justify-content: flex-end;
+                gap: 12px;
+                padding: 0;
+            }
+
+            .nav-links a {
+                background: transparent;
+                padding: 6px 10px;
+            }
+
+            .nav-links a:hover {
+                background: #161616;
+            }
+
+            .hero-content {
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+
+            .hero-title {
+                font-size: 30px;
+            }
+
+            .cases-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .footer-inner {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-inner">
+        <div class="logo-wrapper">
+            <!-- ACA VA LA IMAGEN 1: logo de la marca -->
+            <img src="./logo.png" alt="Hanwha Vision" class="logo-img">
+            <div>
+                <div class="logo-text-main">Hanwha Vision</div>
+                <div class="logo-text-sub">Analíticas IA para retail</div>
+            </div>
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+        </div>
+
+        <nav id="mainNav">
+            <ul class="nav-links">
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#comprar">Comprar</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO FULLSCREEN -->
+    <section id="inicio">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <h1 class="hero-title">
+                    Nueva solución IA para <span class="highlight">prevención de pérdidas</span> en retail.
+                </h1>
+
+                <span class="hero-subbadge">
+                    Hanwha Vision · Retail en Argentina
+                </span>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" type="button" onclick="window.location.hash='#comprar'">
+                        Ver propuesta comercial
+                    </button>
+                    <button class="btn btn-outline" type="button" onclick="window.location.hash='#casos'">
+                        Ver casos de uso
+                    </button>
+                    <button class="btn btn-outline" type="button" onclick="window.location.hash='#contacto'">
+                        Solicitar contacto
+                    </button>
+                    <button class="btn btn-outline" type="button">
+                        Descargar brochure (demo)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASOS DE USO -->
+    <section id="casos" class="section-light">
+        <div class="container">
+            <h2 class="section-title">
+                CASOS DE USO <span>EN RETAIL</span>
+            </h2>
+            <div class="cases-intro">
+                <p>
+                    Se presentan casos de uso típicos en cadenas de supermercados y tiendas de 
+                    mejoramiento del hogar.
+                    Cada tarjeta contempla un escenario representativo en el que la solución
+                    de IA aporta reducción de pérdidas y mejora operativa.
+                </p>
+            </div>
+
+            <div class="cases-grid">
+                <!-- Caso 1 -->
+                <article class="case-card">
+                    <div class="case-image-placeholder">
+                        <!-- ACA VA LA IMAGEN 3: caso de supermercado urbano -->
+                        <img src="./aaa.png" alt="Supermercado urbano">
+        
+                    </div>
+                    <div class="case-overlay"></div>
+                    <div class="case-content">
+                        <div class="case-tag">Supermercado</div>
+                        <div class="case-title">
+                            Detección de patrones de robo hormiga en góndolas de alto riesgo.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Caso 2 -->
+                <article class="case-card">
+                    <div class="case-image-placeholder">
+                        <!-- ACA VA LA IMAGEN 4: caso línea de cajas -->
+                        <img src="./bbb.png" alt="Línea de cajas">
+                    </div>
+                    <div class="case-overlay"></div>
+                    <div class="case-content">
+                        <div class="case-tag">Línea de cajas</div>
+                        <div class="case-title">
+                            Alertas en tiempo real ante conductas anómalas en el proceso de cobro.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Caso 3 -->
+                <article class="case-card">
+                    <div class="case-image-placeholder">
+                        <!-- ACA VA LA IMAGEN 5: caso depósito / backroom -->
+                        <img src="./ccc.png" alt="Depósito">
+                    </div>
+                    <div class="case-overlay"></div>
+                    <div class="case-content">
+                        <div class="case-tag">Depósito</div>
+                        <div class="case-title">
+                            Control de accesos y movimientos de mercadería en áreas restringidas.
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPRAR -->
+    <section id="comprar" class="section-dark">
+        <div class="container buy-layout">
+            <h2 class="section-title">
+                PROPUESTA <span>COMERCIAL</span>
+            </h2>
+            <p class="buy-description">
+              La propuesta se presenta como un servicio único de analíticas de inteligencia artificial aplicadas a videovigilancia, licenciado por cámara. El formato está diseñado para que los supermercados y tiendas de mejoramiento del hogar puedan activar detección inteligente sin reemplazar su infraestructura actual, con un costo claro y previsible por punto de captura.
+            </p>
+
+            <div class="pricing-box">
+                <div class="pricing-main">
+                    USD 100 <span>/ licencia de cámara con IA</span>
+                </div>
+                <p class="pricing-detail">
+                    La solución se ofrece bajo un modelo claro y transparente: una licencia de IA por cámara, pensada para que cada comercio active detección inteligente sin modificar su infraestructura actual.
+                </p>
+
+                <ul class="buy-list">
+                    <li>Activación de analíticas de IA sobre cámaras existentes compatibles.</li>
+                    <li>Detección automática de eventos y generación de alertas en tiempo real.</li>
+                    <li>Panel centralizado para monitoreo de múltiples sucursales.</li>
+                    <li>Acompañamiento técnico durante el proceso de implementación piloto.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top:14px; text-align:center;">
+                <button class="btn btn-primary" type="button">
+                    Simular solicitud de compra
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section-light">
+        <div class="container contact-layout">
+            <h2 class="section-title">
+                CONTACTO <span>Y DEMOSTRACIÓN</span>
+            </h2>
+            <p class="contact-intro">
+                Formulario de contacto para coordinar el asesoramiento del equipo comercial de Hanwha Vision.
+            </p>
+
+            <form>
+                <div class="form-row">
+                    <div>
+                        <label for="nombre">Nombre y apellido</label>
+                        <input id="nombre" name="nombre" type="text" placeholder="Ej.: María Gómez" />
+                    </div>
+                    <div>
+                        <label for="empresa">Empresa / Cadena</label>
+                        <input id="empresa" name="empresa" type="text" placeholder="Ej.: HiperMercados Sur" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="email">Correo corporativo</label>
+                        <input id="email" name="email" type="email" placeholder="nombre@empresa.com" />
+                    </div>
+                    <div>
+                        <label for="telefono">Teléfono de contacto</label>
+                        <input id="telefono" name="telefono" type="tel" placeholder="+54 11 0000-0000" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="rol">Rol en el proceso de decisión</label>
+                        <select id="rol" name="rol">
+                            <option value="">Seleccionar una opción</option>
+                            <option value="decisor">Decisor de compra</option>
+                            <option value="comprador">Comprador</option>
+                            <option value="asesor">Asesor / área técnica</option>
+                            <option value="otro">Otro rol</option>
+                        </select>
+                        <p class="helper-text">
+                            La clasificación replica los perfiles identificados en la investigación
+                            de mercado (decisor, comprador y asesor).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="mensaje">Comentario o necesidad principal</label>
+                        <textarea id="mensaje" name="mensaje"
+                                  placeholder="Describir cantidad de locales, situación actual de seguridad, niveles de pérdida estimada, etc."></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top:8px;">
+                    <button class="btn btn-primary" type="button">
+                        Enviar consulta (demo)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            © 2025 Hanwha Vision · Página desarrollada como parte del Trabajo de Investigación Final
+            de la Licenciatura en Comercialización.
+        </div>
+        <div>
+            Concepto central: <span>“Seguridad predictiva que ve lo que antes solo se veía después”.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Menú hamburguesa
+    (function () {
+        var toggle = document.getElementById("menuToggle");
+        var nav = document.getElementById("mainNav");
+        var links = document.querySelectorAll(".nav-links a");
+
+        if (toggle && nav) {
+            toggle.addEventListener("click", function () {
+                nav.classList.toggle("nav-open");
+            });
+        }
+
+        // Cierre del menú al hacer clic en un enlace (mobile)
+        links.forEach(function (link) {
+            link.addEventListener("click", function () {
+                nav.classList.remove("nav-open");
+            });
+        });
+
+        // Scroll spy: marca la sección activa en el header
+        var sections = document.querySelectorAll("section[id]");
+
+        function onScroll() {
+            var scrollPos = window.scrollY + 120; // margen por el header
+
+            sections.forEach(function (sec) {
+                var top = sec.offsetTop;
+                var height = sec.offsetHeight;
+
+                if (scrollPos >= top && scrollPos < top + height) {
+                    links.forEach(function (link) {
+                        link.classList.remove("active");
+                        var href = link.getAttribute("href");
+                        if (href === "#" + sec.id) {
+                            link.classList.add("active");
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener("scroll", onScroll);
+    })();
+</script>
+</body>
+</html>
